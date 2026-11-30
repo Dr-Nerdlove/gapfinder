@@ -42,6 +42,11 @@ export function calendarProblemsText(count: number | undefined): string {
   return `${count} Kalender mit Problem`;
 }
 
+/** The badge for an account without any calendar; nothing when the server does not tell (older servers). */
+export function noCalendarText(count: number | undefined): string {
+  return count === 0 ? "Kein Kalender" : "";
+}
+
 /** The calendar after a change; the default flag moves when another calendar became the default. */
 export function applyCalendarUpdate(calendars: readonly Calendar[], updated: Calendar): Calendar[] {
   const known = calendars.some((calendar) => calendar.id === updated.id);

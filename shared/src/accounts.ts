@@ -99,6 +99,11 @@ export interface AdminUser {
    * Missing from servers older than the calendar feature.
    */
   calendarProblems?: number;
+  /**
+   * How many calendars this person has linked: the admin sees only this count, never the calendars.
+   * Missing from servers older than this field.
+   */
+  calendarCount?: number;
 }
 
 /** `PATCH /api/admin/users/:id` → `AdminUser`. */

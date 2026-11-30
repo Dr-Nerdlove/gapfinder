@@ -24,7 +24,7 @@ import { deleteUserAndForgetCalendars, findUserById, findUserByKey, listUsers, t
 import { authOf, createGuards } from "../auth/guards.js";
 import { readBackupStatus } from "../backup-status.js";
 import { countRingableDevices } from "../notifications/app-devices.js";
-import { countBroken } from "../calendars/store.js";
+import { countBroken, countCalendars } from "../calendars/store.js";
 import { readCalendarSizes } from "../calendars/size.js";
 import { isUniqueViolation } from "../db.js";
 import type { AppContext } from "../context.js";
@@ -56,7 +56,7 @@ export function registerAdminRoutes(app: FastifyInstance, ctx: AppContext): void
     admin.addHook("onRequest", requireAdmin);
 
     admin.get("/api/admin/users", async (): Promise<AdminUser[]> =>
-      listUsers(ctx.db).map((user) => toAdminUser(user, countBroken(ctx.db, user.id))),
+      listUsers(ctx.db).map((user) => toAdminUser(user, countBroken(ctx.db, user.id), countCalendars(ctx.db, user.id))),
     );
 
     admin.get("/api/admin/backup-status", async (): Promise<BackupStatus> => readBackupStatus(ctx.config.dataDir));
@@ -116,7 +116,7 @@ export function registerAdminRoutes(app: FastifyInstance, ctx: AppContext): void
           if (isUniqueViolation(error)) throw new ApiError(409, "username_taken");
           throw error;
         }
-        return toAdminUser(findUserById(ctx.db, id)!, countBroken(ctx.db, id));
+        return toAdminUser(findUserById(ctx.db, id)!, countBroken(ctx.db, id), countCalendars(ctx.db, id));
       },
     );
 

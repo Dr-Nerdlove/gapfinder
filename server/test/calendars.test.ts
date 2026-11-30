@@ -874,10 +874,15 @@ describe("admin", () => {
       "Vincent R.": 2,
     });
     const renamed = await call(e, "PATCH", `/api/admin/users/${e.me.id}`, { token: admin.token, body: { username: "Vincent S." } });
-    expect(renamed.json<AdminUser>()).toMatchObject({ username: "Vincent S.", calendarProblems: 2 });
+    expect(renamed.json<AdminUser>()).toMatchObject({ username: "Vincent S.", calendarProblems: 2, calendarCount: 2 });
+    expect(Object.fromEntries(users.map((u) => [u.username, u.calendarCount]))).toEqual({
+      "Admin A.": 0,
+      "Anna K.": 1,
+      "Vincent R.": 2,
+    });
     const text = JSON.stringify(users);
     expect(text).not.toContain("Familie");
-    expect(Object.keys(users[0]!).sort()).toEqual(["calendarProblems", "createdAt", "id", "isAdmin", "username"]);
+    expect(Object.keys(users[0]!).sort()).toEqual(["calendarCount", "calendarProblems", "createdAt", "id", "isAdmin", "username"]);
   });
 
   it("removes a person's calendars together with the person", async () => {

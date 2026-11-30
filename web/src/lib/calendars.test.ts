@@ -1,7 +1,7 @@
 import type { Calendar } from "@lueckenfueller/shared";
 import { CALENDARS_PER_USER } from "@lueckenfueller/shared";
 import { describe, expect, it } from "vitest";
-import { applyCalendarUpdate, brokenCount, calendarDisplayName, calendarProblemsText, canAddCalendar, looksLikeCalendarLink, PROVIDER_LABELS, providerLabel } from "./calendars";
+import { applyCalendarUpdate, brokenCount, calendarDisplayName, calendarProblemsText, canAddCalendar, looksLikeCalendarLink, noCalendarText, PROVIDER_LABELS, providerLabel } from "./calendars";
 
 const calendar = (id: number, extra: Partial<Calendar> = {}): Calendar => ({
   id,
@@ -112,4 +112,18 @@ describe("looksLikeCalendarLink", () => {
       expect(looksLikeCalendarLink(link)).toBe(false);
     },
   );
+});
+
+describe("noCalendarText", () => {
+  it("names an account without calendars", () => {
+    expect(noCalendarText(0)).toBe("Kein Kalender");
+  });
+
+  it("says nothing when calendars exist or the server does not tell", () => {
+    expect(noCalendarText(1)).toBe("");
+    expect(noCalendarText(3)).toBe("");
+    expect(noCalendarText(undefined)).toBe("");
+    expect(noCalendarText(Number.NaN)).toBe("");
+    expect(noCalendarText(-1)).toBe("");
+  });
 });
