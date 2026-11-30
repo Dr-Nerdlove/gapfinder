@@ -21,14 +21,15 @@ export function toPerson(user: UserRow): Person {
   return { id: user.id, username: user.username, seedColor: user.seed_color };
 }
 
-/** `calendarProblems`: how many of the person's calendars are broken (a count only, never more about them). */
-export function toAdminUser(user: UserRow, calendarProblems: number): AdminUser {
+/** `calendarProblems`: how many of the person's calendars are broken (a count only, never more about them); `calendarCount`: how many calendars are linked (likewise). */
+export function toAdminUser(user: UserRow, calendarProblems: number, calendarCount: number): AdminUser {
   return {
     id: user.id,
     username: user.username,
     isAdmin: user.is_admin === 1,
     createdAt: user.created_at,
     calendarProblems,
+    calendarCount,
   };
 }
 

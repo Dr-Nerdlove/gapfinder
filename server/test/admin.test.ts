@@ -66,8 +66,9 @@ describe("GET /api/admin/users", () => {
       isAdmin: true,
       createdAt: e.clock.now().toISOString(),
       calendarProblems: 0,
+      calendarCount: 0,
     });
-    expect(Object.keys(users[1]!).sort()).toEqual(["calendarProblems", "createdAt", "id", "isAdmin", "username"]);
+    expect(Object.keys(users[1]!).sort()).toEqual(["calendarCount", "calendarProblems", "createdAt", "id", "isAdmin", "username"]);
   });
 });
 

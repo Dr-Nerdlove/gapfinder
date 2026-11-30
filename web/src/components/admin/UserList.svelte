@@ -2,7 +2,7 @@
   import type { AdminUser } from "@lueckenfueller/shared";
   import { normalizeName, RESET_VALID_HOURS } from "@lueckenfueller/shared";
   import * as api from "../../lib/api";
-  import { calendarProblemsText } from "../../lib/calendars";
+  import { calendarProblemsText, noCalendarText } from "../../lib/calendars";
   import { buildPasswordResetLink } from "../../lib/links";
   import { errorMessage } from "../../lib/messages";
   import { session, sessionState } from "../../lib/session.svelte";
@@ -83,6 +83,9 @@
           {#if calendarProblemsText(user.calendarProblems)}
             <span class="badge problem">{calendarProblemsText(user.calendarProblems)}</span>
           {/if}
+          {#if noCalendarText(user.calendarCount)}
+            <span class="badge missing">{noCalendarText(user.calendarCount)}</span>
+          {/if}
         </div>
         {#if renamingId === user.id}
           <form onsubmit={(e) => saveRename(e, user)}>
@@ -160,6 +163,13 @@
   .badge.problem {
     background: var(--md-sys-color-error-container);
     color: var(--md-sys-color-on-error-container);
+  }
+
+  .badge.missing {
+    padding: 1px 9px;
+    border: 1px solid var(--md-sys-color-outline);
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
   }
 
   form {
