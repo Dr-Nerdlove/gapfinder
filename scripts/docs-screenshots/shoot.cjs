@@ -81,7 +81,14 @@ const shot = (page, name, options = {}) => page.screenshot({ path: `${out}/${nam
   // The same answer as a colour grid, the first day with a number opened.
   await page.getByRole("button", { name: "Raster", exact: true }).click();
   await page.waitForTimeout(400);
-  await page.locator("table[aria-label='Monatsraster der Suche'] button.cell:not(.empty)").first().click();
+  // The grid opens at the month of the first searched day; near a month's end that month may hold no Saturday or
+  // Sunday any more (e.g. on Monday the 30th), so turn to the next month until a day with a number shows.
+  const filled = page.locator("table[aria-label='Monatsraster der Suche'] button.cell:not(.empty)");
+  for (let turns = 0; turns < 2 && (await filled.count()) === 0; turns++) {
+    await page.getByRole("button", { name: "Nächster Monat" }).click();
+    await page.waitForTimeout(300);
+  }
+  await filled.first().click();
   await page.waitForTimeout(400);
   const gridTop = await cardTop(page, "Ergebnis");
   const gridHeight = await page.evaluate(() => document.documentElement.scrollHeight);
