@@ -5,6 +5,10 @@ versions follow `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-11-30
+
+For admins: the account list in the admin area now shows "Kein Kalender" next to everybody who has not linked a calendar yet, so it is easy to see whom to remind. Admins see only that there is no calendar, nothing about anybody's calendars. Nothing changes for anybody else. The server updates itself within about an hour; `setup.sh` need not be run again and the Android app needs no update.
+
 ### Added
 
 - Admins now see in the account list who has not linked a calendar yet ("Kein Kalender"). The server must be updated
