@@ -166,7 +166,9 @@
   }
 
   .badge.missing {
-    background: var(--md-sys-color-surface-variant);
+    padding: 1px 9px;
+    border: 1px solid var(--md-sys-color-outline);
+    background: transparent;
     color: var(--md-sys-color-on-surface-variant);
   }
 
