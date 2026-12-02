@@ -483,6 +483,13 @@ repository belongs to someone else, these points still apply unless "Project kno
   stream or `UnpackSync`. It is not part of the web app, the APK or the server. Forcing `tar` 8 with an override could
   break the Android build for no gain; the owner was advised to dismiss the alert as "vulnerable code is not actually
   used". Look again when `@capacitor/cli` moves to `tar` 8 (then update) or when `tar` turns up elsewhere.
+  The same day Dependabot raised 15 more `tar` alerts fixed only in 8.x (alerts 8-15 and 18-24: symlink escapes, PAX
+  header injection, name and size differentials, a memory exhaustion, a deadlock). They all need a crafted archive, and
+  the tool extracts only the templates shipped inside its own package, so whoever could craft them already controls the
+  tool; the owner chose to dismiss them as "not used" rather than force `tar` 8 (released 2026-11-28, new API,
+  untested by Capacitor; the tool's `extract({ file, cwd })` call would still work per tar's migration notes). Alert 16
+  (fixed in 7.5.24) and alert 7 (`cross-spawn` 7.1.0, Windows-only command injection, via `@ionic/utils-subprocess`)
+  were within the allowed ranges and fixed by a lockfile update (`tar` 7.5.24, `cross-spawn` 7.1.2).
   History check (owner-rules v19, the repository is public; done 2026-11-19 on a full mirror: 406 commits of all
   branches, tags and the 151 pull request refs, 1,815 file versions, all commit messages): no secrets found. Pattern
   search (private keys, GitHub/AWS/Slack/AI tokens, assigned passwords, long base64) found only code, test values and
