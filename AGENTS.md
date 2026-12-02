@@ -506,4 +506,5 @@ repository belongs to someone else, these points still apply unless "Project kno
 - **Limits of the environment:** Cloud sessions have no `gh` CLI; GitHub is reached through the GitHub MCP
   tools. A session cannot reach the owner's home server or create accounts with outside services (Tailscale,
   later Google/Microsoft); the owner does those steps from a written guide and keeps the keys in the VM, never
-  in the repository.
+  in the repository. Dependabot alerts can be read but not dismissed from a cloud session (the GitHub proxy refuses
+  the write, checked 2026-12-02): give the owner the reason and a comment of at most 280 characters to paste.
