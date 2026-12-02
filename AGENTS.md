@@ -476,6 +476,13 @@ repository belongs to someone else, these points still apply unless "Project kno
   no change. It comes only with the build tool `@sveltejs/vite-plugin-svelte`, which merges the project's own build
   configuration with it; it is not part of the shipped app or the server and never sees data from users. Look again
   only when a fixed version exists (then update) or when the package turns up in `server` or in the built app.
+  Checked on 2026-12-02: `tar` 7.5.22 (GHSA-25mm-r35j-6hgm, alert 6, high: a sync-stream extraction never ends after
+  a failing entry; fixed only in 8.0.0) needs no change. It comes only with the build tool `@capacitor/cli` (8.6.2; even
+  9.0.0 still asks for `tar` ^7.5.3), which extracts only its own bundled templates with the async file API
+  (`extract({ file, cwd })` in `dist/util/template.js` and `dist/util/spm.js`), not the affected `x({ sync: true })`
+  stream or `UnpackSync`. It is not part of the web app, the APK or the server. Forcing `tar` 8 with an override could
+  break the Android build for no gain; the owner was advised to dismiss the alert as "vulnerable code is not actually
+  used". Look again when `@capacitor/cli` moves to `tar` 8 (then update) or when `tar` turns up elsewhere.
   History check (owner-rules v19, the repository is public; done 2026-11-19 on a full mirror: 406 commits of all
   branches, tags and the 151 pull request refs, 1,815 file versions, all commit messages): no secrets found. Pattern
   search (private keys, GitHub/AWS/Slack/AI tokens, assigned passwords, long base64) found only code, test values and
