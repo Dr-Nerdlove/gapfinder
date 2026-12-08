@@ -490,6 +490,14 @@ repository belongs to someone else, these points still apply unless "Project kno
   untested by Capacitor; the tool's `extract({ file, cwd })` call would still work per tar's migration notes). Alert 16
   (fixed in 7.5.24) and alert 7 (`cross-spawn` 7.1.0, Windows-only command injection, via `@ionic/utils-subprocess`)
   were within the allowed ranges and fixed by a lockfile update (`tar` 7.5.24, `cross-spawn` 7.1.2).
+  Decided 2026-12-08 (owner's wish, same as in the game-night project): `tar` 8 is forced with `"overrides": { "tar": "^8.1.5" }`
+  in the root `package.json`, so new `tar` advisories (most are fixed only in 8.x) need no single check any more. It
+  replaces the dismiss-as-not-used decision above. Checked: `npm ci`, `npm ls tar` (8.1.5 overridden, only below
+  `@capacitor/cli`), `npm audit` (0 vulnerabilities), `npx cap add android` with the old and the new lockfile in separate
+  copies gives an identical `android/` folder (`diff -r`), `npx cap sync android` leaves the committed files unchanged,
+  and `npm run check`, `npm test`, `npm run build` pass. Not checked in a cloud session: the Gradle/APK build (CI's
+  `android` job does it). Remove the override as soon as `npm view @capacitor/cli dependencies.tar` itself asks for `^8`
+  (8.6.2 and 9.1.1 still ask for `^7.5.3`).
   History check (owner-rules v19, the repository is public; done 2026-11-19 on a full mirror: 406 commits of all
   branches, tags and the 151 pull request refs, 1,815 file versions, all commit messages): no secrets found. Pattern
   search (private keys, GitHub/AWS/Slack/AI tokens, assigned passwords, long base64) found only code, test values and
