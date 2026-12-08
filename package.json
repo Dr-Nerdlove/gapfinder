@@ -23,5 +23,8 @@
   "devDependencies": {
     "@capacitor/android": "8.6.2",
     "@capacitor/cli": "8.6.2"
+  },
+  "overrides": {
+    "tar": "^8.1.5"
   }
 }
