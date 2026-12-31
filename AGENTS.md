@@ -498,10 +498,11 @@ repository belongs to someone else, these points still apply unless "Project kno
   and `npm run check`, `npm test`, `npm run build` pass. Not checked in a cloud session: the Gradle/APK build (CI's
   `android` job does it). Remove the override as soon as `npm view @capacitor/cli dependencies.tar` itself asks for `^8`
   (8.6.2 and 9.1.1 still ask for `^7.5.3`).
-  Checked on 2026-12-31: `@capacitor/cli` 8.7.1, 8.7.2 and 9.2.1 now ask for `tar` `^8.0.2`, so the override can go with
-  the next Capacitor update (`cli`, `android` and `core` together, which changes the Android app and needs a new APK).
-  Until then a new `tar` advisory needs only `npm update tar` (the override allows every 8.x).
-  Updated that way on the same day: `tar` 8.2.3 and `minimatch` 11.0.31, with the same checks as on 2026-12-08.
+  Override removed on 2026-12-31: `@capacitor/cli` 8.7.1 and later ask for `tar` `^8.0.2` themselves, so only this build
+  tool was updated (8.7.2). `@capacitor/android` and `@capacitor/core` stay at 8.6.2: they are what ends up in the
+  Android app, and raising them is a change of the app. The tool only warns when `core` and `android` differ from each
+  other (`checkPlatformVersions` in its `dist/common.js`), not when it is newer itself. A new `tar` or `minimatch`
+  advisory usually needs only `npm audit fix` (or `npm update tar`), followed by the checks above.
   History check (owner-rules v19, the repository is public; done 2026-11-19 on a full mirror: 406 commits of all
   branches, tags and the 151 pull request refs, 1,815 file versions, all commit messages): no secrets found. Pattern
   search (private keys, GitHub/AWS/Slack/AI tokens, assigned passwords, long base64) found only code, test values and
