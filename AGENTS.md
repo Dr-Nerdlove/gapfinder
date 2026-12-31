@@ -498,6 +498,10 @@ repository belongs to someone else, these points still apply unless "Project kno
   and `npm run check`, `npm test`, `npm run build` pass. Not checked in a cloud session: the Gradle/APK build (CI's
   `android` job does it). Remove the override as soon as `npm view @capacitor/cli dependencies.tar` itself asks for `^8`
   (8.6.2 and 9.1.1 still ask for `^7.5.3`).
+  Checked on 2026-12-31: `@capacitor/cli` 8.7.1, 8.7.2 and 9.2.1 now ask for `tar` `^8.0.2`, so the override can go with
+  the next Capacitor update (`cli`, `android` and `core` together, which changes the Android app and needs a new APK).
+  Until then a new `tar` advisory needs only `npm update tar` (the override allows every 8.x).
+  Updated that way on the same day: `tar` 8.2.3 and `minimatch` 11.0.31, with the same checks as on 2026-12-08.
   History check (owner-rules v19, the repository is public; done 2026-11-19 on a full mirror: 406 commits of all
   branches, tags and the 151 pull request refs, 1,815 file versions, all commit messages): no secrets found. Pattern
   search (private keys, GitHub/AWS/Slack/AI tokens, assigned passwords, long base64) found only code, test values and
